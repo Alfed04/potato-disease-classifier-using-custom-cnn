@@ -51,8 +51,8 @@ if uploaded_file is not None:
             img_array = preprocess_image(img)
             prediction = model.predict(img_array)
             predicted_class = class_names[np.argmax(prediction)]
-            # confidence = np.max(prediction) * 100
+            confidence = np.max(prediction) * 100
             # confidence = round(100*(np.max(prediction[0])),2)
 
             st.success(f"**Prediction:** {predicted_class}")
-            # st.info(f"**Confidence:** {confidence:.2f}%")
+            st.info(f"**Confidence:** {confidence:.2f}%")
